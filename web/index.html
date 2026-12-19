@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeTrace — Hindley-Milner Algorithm W Debugger</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">λ</div>
+      <div>
+        <h1>TypeTrace</h1>
+        <p class="subtitle">Hindley-Milner (Algorithm W) Interactive Type Inference Debugger</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="pill">Haskell Core</span>
+      <span class="pill accent">Zero-Dep Engine</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel editor-panel">
+      <div class="panel-header">
+        <h2>Expression</h2>
+        <div class="presets">
+          <button class="preset" data-expr="let id = \x -> x in (id 1, id True)">Let-Poly</button>
+          <button class="preset" data-expr="\x y z -> x z (y z)">S Combinator</button>
+          <button class="preset" data-expr="let rec fact = \n -> if n == 0 then 1 else n * fact (n - 1) in fact">Factorial</button>
+          <button class="preset" data-expr="map (\x -> x + 1) [1, 2, 3]">Map</button>
+          <button class="preset" data-expr="\x -> x x">Occurs Fail</button>
+          <button class="preset" data-expr="1 + True">Mismatch</button>
+        </div>
+      </div>
+      <textarea id="exprInput" spellcheck="false">let id = \x -> x in (id 1, id True)</textarea>
+      <div class="editor-footer">
+        <button id="runBtn" class="btn-primary">Infer &amp; Trace</button>
+        <div id="statusBadge" class="status-badge idle">Ready</div>
+      </div>
+      <div id="resultCard" class="result-card hidden">
+        <div class="result-label" id="resultLabel">Inferred Type</div>
+        <div class="result-value" id="resultValue"></div>
+        <div class="result-meta" id="resultMeta"></div>
+      </div>
+    </section>
+
+    <section class="panel trace-panel">
+      <div class="panel-header">
+        <h2>Algorithm W Trace</h2>
+        <div class="controls">
+          <button id="prevBtn" class="btn-icon" title="Previous step">&larr;</button>
+          <button id="playBtn" class="btn-icon" title="Play / Pause">&#9654;</button>
+          <button id="nextBtn" class="btn-icon" title="Next step">&rarr;</button>
+          <span id="stepCounter" class="step-counter">0 / 0</span>
+        </div>
+      </div>
+      <div class="trace-list" id="traceList">
+        <div class="empty-state">Run an expression to inspect every Algorithm W rule application, unification equation, and substitution snapshot.</div>
+      </div>
+    </section>
+
+    <section class="panel inspector-panel">
+      <div class="panel-header">
+        <h2>Step Inspector</h2>
+        <span id="inspectorRule" class="rule-badge">—</span>
+      </div>
+      <div id="inspectorBody" class="inspector-body">
+        <div class="empty-state">Select a trace step to inspect the typing environment Γ, unification equation, and substitution σ.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

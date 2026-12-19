@@ -1,0 +1,35 @@
+# Haskell / Cabal build artifacts
+dist-newstyle/
+dist/
+.cabal-sandbox/
+cabal.sandbox.config
+cabal.project.local
+*.o
+*.hi
+*.dyn_o
+*.dyn_hi
+*.hp
+*.aux
+*.tix
+*.prof
+.ghc.environment.*
+
+# Built binaries
+typetrace
+bin/
+
+# Node / Web
+node_modules/
+npm-debug.log*
+.DS_Store
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Scratch / temporary
+tmp/
+*.tmp
+ARCHITECTURE.md

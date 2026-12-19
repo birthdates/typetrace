@@ -1,0 +1,10 @@
+-- TypeTrace Sample Expressions (Hindley-Milner / Algorithm W)
+\x -> x
+\x y -> x
+\x y z -> x z (y z)
+let id = \x -> x in (id 1, id True)
+let rec fact = \n -> if n == 0 then 1 else n * fact (n - 1) in fact
+map (\x -> x + 1) [1, 2, 3]
+foldl (\acc x -> acc + x) 0 [1, 2, 3]
+\p -> (snd p, fst p)
+compose (\x -> x > 0) (\x -> x - 1)

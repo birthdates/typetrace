@@ -1,0 +1,47 @@
+cabal-version:   3.0
+name:            typetrace
+version:         0.1.0.0
+synopsis:        Interactive Hindley-Milner (Algorithm W) type inference debugger and visualizer
+description:
+    TypeTrace is a hyper-niche developer tool for compiler engineers, type-theory
+    students, and functional programmers. It implements a full Hindley-Milner
+    (Algorithm W) type inference engine in zero-dependency Haskell with complete
+    step-by-step trace recording, unification tree snapshots, let-polymorphism,
+    occurs-check diagnostics, a CLI, and an interactive web visualizer.
+license:         GPL-3.0-only
+license-file:    LICENSE
+author:          Liam
+maintainer:      birthdates@users.noreply.github.com
+category:        Compilers, Language, Development
+build-type:      Simple
+
+common warnings
+    ghc-options: -Wall -Wno-unused-do-bind
+
+library
+    import:           warnings
+    exposed-modules:  TypeTrace.AST
+                    , TypeTrace.Pretty
+                    , TypeTrace.Parser
+                    , TypeTrace.Infer
+                    , TypeTrace.Json
+    hs-source-dirs:   src
+    build-depends:    base >= 4.16 && < 5
+    default-language: Haskell2010
+
+executable typetrace
+    import:           warnings
+    main-is:          Main.hs
+    hs-source-dirs:   app
+    build-depends:    base >= 4.16 && < 5
+                    , typetrace
+    default-language: Haskell2010
+
+test-suite typetrace-test
+    import:           warnings
+    type:             exitcode-stdio-1.0
+    main-is:          Spec.hs
+    hs-source-dirs:   test
+    build-depends:    base >= 4.16 && < 5
+                    , typetrace
+    default-language: Haskell2010
